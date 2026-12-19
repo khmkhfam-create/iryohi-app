@@ -1,0 +1,18 @@
+{
+  "name": "iryohi-ichiran",
+  "version": "1.0.0",
+  "private": true,
+  "description": "医療費控除の「医療費一覧」をスマホで作る静的 Web アプリ（端末内で完結）",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/",
+    "vendor": "node scripts/vendor.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "serve": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "@tesseract.js-data/jpn": "1.0.0",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0"
+  }
+}

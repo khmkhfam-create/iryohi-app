@@ -1,0 +1,37 @@
+{
+  "tesseract": "7.0.0",
+  "core": "7.0.0",
+  "jpn": "1.0.0",
+  "files": [
+    {
+      "path": "tesseract.esm.min.js",
+      "group": "main",
+      "bytes": 63174
+    },
+    {
+      "path": "worker.min.js",
+      "group": "main",
+      "bytes": 111269
+    },
+    {
+      "path": "core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "group": "core",
+      "bytes": 3905767
+    },
+    {
+      "path": "core/tesseract-core-simd-lstm.wasm.js",
+      "group": "core",
+      "bytes": 3899472
+    },
+    {
+      "path": "core/tesseract-core-lstm.wasm.js",
+      "group": "core",
+      "bytes": 3896484
+    },
+    {
+      "path": "lang/jpn.traineddata.gz",
+      "group": "lang",
+      "bytes": 2030256
+    }
+  ]
+}

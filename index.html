@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <!-- 通信先は自分のオリジンだけに制限する。wasm-unsafe-eval は文字認識（WebAssembly）のため。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b6e69" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#15191d" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="医療費一覧">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="医療費控除の「医療費一覧」をスマホで作るアプリ。データはこの端末の中だけに保存します。">
+  <title>医療費一覧 ― 医療費控除の明細づくり</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="app-header">
+    <div class="header-row">
+      <div class="year-switch" role="group" aria-label="対象の年">
+        <button type="button" class="icon-btn" id="year-prev" aria-label="前の年">◀</button>
+        <span id="year-label" class="year-label" aria-live="polite">----年</span>
+        <button type="button" class="icon-btn" id="year-next" aria-label="次の年">▶</button>
+      </div>
+      <button type="button" class="icon-btn settings-btn" id="open-settings" aria-label="設定">
+        <span aria-hidden="true">⚙</span><span class="settings-btn-text">設定</span>
+      </button>
+    </div>
+    <div id="sample-banner" class="sample-banner" hidden>
+      <span>サンプル表示中（本番のデータとは別に保存しています）</span>
+      <button type="button" class="btn btn-small" id="end-sample">終了して削除</button>
+    </div>
+    <div id="update-banner" class="update-banner" hidden>
+      <span>新しいバージョンがあります</span>
+      <button type="button" class="btn btn-small" id="apply-update">更新する</button>
+    </div>
+  </header>
+
+  <main id="main" class="app-main" tabindex="-1">
+    <section id="view-register" class="view" aria-labelledby="tab-register" role="tabpanel"></section>
+    <section id="view-list" class="view" aria-labelledby="tab-list" role="tabpanel" hidden></section>
+    <section id="view-export" class="view" aria-labelledby="tab-export" role="tabpanel" hidden></section>
+    <section id="view-settings" class="view" aria-label="設定" hidden></section>
+    <noscript><p class="notice notice-warn">このアプリを使うには JavaScript を有効にしてください。</p></noscript>
+    <div id="boot-error" class="notice notice-warn" hidden></div>
+  </main>
+
+  <nav class="tabbar" aria-label="メインメニュー">
+    <div role="tablist">
+      <button type="button" role="tab" id="tab-register" data-view="register" aria-controls="view-register" aria-selected="true">
+        <span class="tab-icon" aria-hidden="true">＋</span><span>登録</span>
+      </button>
+      <button type="button" role="tab" id="tab-list" data-view="list" aria-controls="view-list" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">≡</span><span>一覧</span>
+      </button>
+      <button type="button" role="tab" id="tab-export" data-view="export" aria-controls="view-export" aria-selected="false">
+        <span class="tab-icon" aria-hidden="true">⇪</span><span>出力</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
